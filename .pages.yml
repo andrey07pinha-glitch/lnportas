@@ -1,0 +1,229 @@
+# Painel de edição do site (Pages CMS - https://app.pagescms.org)
+# Cada item abaixo vira uma tela no painel. Os textos ficam na pasta _data.
+
+media:
+  input: img
+  output: img
+  categories: [image]
+
+content:
+  - name: contato
+    label: Contato e endereço
+    type: file
+    path: _data/contato.yml
+    format: yaml
+    fields:
+      - name: whatsapp
+        label: WhatsApp (recebe os pedidos do site)
+        description: "Escreva com DDD, do jeito que aparece no site. Ex.: (11) 94144-5665"
+        type: string
+        required: true
+      - name: telefone2
+        label: Segundo telefone
+        description: Deixe em branco se não tiver.
+        type: string
+      - name: instagram
+        label: Instagram
+        description: "Só o nome do perfil, sem o @. Ex.: ln.serralheria"
+        type: string
+      - name: rua
+        label: Rua e número
+        type: string
+      - name: bairro
+        label: Bairro
+        type: string
+      - name: cidade
+        label: Cidade
+        type: string
+      - name: uf
+        label: Estado (sigla)
+        type: string
+      - name: cep
+        label: CEP
+        type: string
+      - name: horario1
+        label: Horário (linha 1)
+        description: "Ex.: Segunda a sexta, 8h às 18h"
+        type: string
+      - name: horario2
+        label: Horário (linha 2)
+        description: "Ex.: Sábado, 8h às 13h. Deixe em branco se não tiver."
+        type: string
+
+  - name: abertura
+    label: Título do topo
+    type: file
+    path: _data/abertura.yml
+    format: yaml
+    fields:
+      - name: titulo
+        label: Título grande
+        type: string
+      - name: subtitulo
+        label: Frase abaixo do título
+        description: Cada linha que você escrever vira uma linha no site.
+        type: text
+
+  - name: numeros
+    label: Números (faixa abaixo do vídeo)
+    type: file
+    path: _data/numeros.yml
+    format: yaml
+    list: true
+    fields:
+      - name: numero
+        label: Número
+        description: "Ex.: +1.500"
+        type: string
+      - name: texto
+        label: Texto
+        description: "Ex.: clientes atendidos"
+        type: string
+
+  - name: modelos
+    label: Modelos de porta
+    type: file
+    path: _data/modelos.yml
+    format: yaml
+    list: true
+    fields:
+      - name: nome
+        label: Nome do modelo
+        type: string
+      - name: descricao
+        label: Descrição curta
+        type: string
+      - name: desenho
+        label: Desenho e simulação
+        description: Qual desenho aparece no cartão e qual opção o botão "Simular" marca.
+        type: select
+        options:
+          values: [Fechada, Transvision, Perfurada, Portinhola]
+      - name: cores
+        label: Bolinhas de cor
+        description: "Código da cor. Ex.: #1D1F24 (preto), #17265F (azul), #B8BDC2 (prata)"
+        type: string
+        list: true
+
+  - name: diferenciais
+    label: Por que a LN (diferenciais)
+    type: file
+    path: _data/diferenciais.yml
+    format: yaml
+    fields:
+      - name: fabricacao
+        label: Bloco grande com foto
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+          - { name: foto, label: Foto, type: image }
+      - name: projetos
+        label: Bloco azul (número)
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: numero, label: Número, type: string }
+          - { name: texto, label: Texto, type: string }
+      - name: garantia
+        label: Bloco da garantia
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: numero, label: Meses de garantia, type: string }
+          - { name: texto, label: Texto, type: string }
+      - name: medicao
+        label: Bloco medição
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+      - name: motor
+        label: Bloco motor
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+      - name: pagamento
+        label: Bloco pagamento
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+      - name: prazo
+        label: Bloco prazo
+        description: O texto do prazo também aparece em "Do pedido à instalação".
+        type: object
+        fields:
+          - { name: titulo, label: Título, type: string }
+          - { name: texto, label: Texto, type: text }
+
+  - name: obras
+    label: Obras recentes (fotos)
+    type: file
+    path: _data/obras.yml
+    format: yaml
+    list: true
+    fields:
+      - name: foto
+        label: Foto
+        description: De preferência em pé (vertical). Fotos muito pesadas deixam o site lento.
+        type: image
+        required: true
+      - name: titulo
+        label: Título
+        description: "Ex.: Garagem residencial"
+        type: string
+      - name: detalhe
+        label: Detalhe
+        description: "Ex.: Porta preta automática"
+        type: string
+      - name: descricao
+        label: Descrição da foto (para o Google e leitores de tela)
+        type: string
+
+  - name: passos
+    label: Do pedido à instalação (passos)
+    type: file
+    path: _data/passos.yml
+    format: yaml
+    list: true
+    fields:
+      - { name: titulo, label: Título, type: string }
+      - { name: texto, label: Texto, type: text }
+
+  - name: perguntas
+    label: Perguntas frequentes
+    type: file
+    path: _data/perguntas.yml
+    format: yaml
+    list: true
+    fields:
+      - { name: pergunta, label: Pergunta, type: string }
+      - { name: resposta, label: Resposta, type: text }
+
+  - name: anuncios
+    label: Anúncios (Meta e Google)
+    description: Só mexa aqui se for configurar anúncios. Deixe em branco o que não usar.
+    type: file
+    path: _data/anuncios.yml
+    format: yaml
+    fields:
+      - name: meta_pixel
+        label: Pixel da Meta (Instagram/Facebook)
+        description: "Ex.: 1234567890123456"
+        type: string
+      - name: ga4
+        label: Google Analytics 4
+        description: "Ex.: G-XXXXXXXXXX"
+        type: string
+      - name: google_ads
+        label: Google Ads (ID da conta)
+        description: "Ex.: AW-123456789"
+        type: string
+      - name: google_ads_lead
+        label: Google Ads - rótulo da conversão "Lead"
+        type: string
+      - name: google_ads_whats
+        label: Google Ads - rótulo da conversão "Clique no WhatsApp"
+        type: string

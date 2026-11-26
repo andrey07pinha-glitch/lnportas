@@ -1,3 +1,13 @@
+---
+# Este arquivo é montado pelo GitHub Pages. Os textos ficam na pasta _data e são editados pelo painel (Pages CMS).
+---
+{%- assign c = site.data.contato -%}
+{%- assign wa = c.whatsapp | remove: "(" | remove: ")" | remove: " " | remove: "-" | remove: "." | prepend: "55" -%}
+{%- assign t2 = c.telefone2 | remove: "(" | remove: ")" | remove: " " | remove: "-" | remove: "." | prepend: "55" -%}
+{%- assign ig = c.instagram | remove: "@" | strip -%}
+{%- assign d = site.data.diferenciais -%}
+{%- assign an = site.data.anuncios -%}
+{%- capture endereco_mapa -%}{{ c.rua }} - {{ c.bairro }}, {{ c.cidade }} - {{ c.uf }}, {{ c.cep }}{%- endcapture -%}
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -19,18 +29,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"LN Portas","description":"Fabricação e instalação de portas de enrolar sob medida","telephone":"+55-11-94144-5665","address":{"@type":"PostalAddress","streetAddress":"R. Mário Colozzi, 64 – Jardim Álamo","addressLocality":"Guarulhos","addressRegion":"SP","postalCode":"07176-690","addressCountry":"BR"},"openingHours":["Mo-Fr 08:00-18:00","Sa 08:00-13:00"],"areaServed":"Guarulhos e região"}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"LN Portas","description":"Fabricação e instalação de portas de enrolar sob medida","telephone":"+{{ wa }}","address":{"@type":"PostalAddress","streetAddress":{{ c.rua | append: " – " | append: c.bairro | jsonify }},"addressLocality":{{ c.cidade | jsonify }},"addressRegion":{{ c.uf | jsonify }},"postalCode":{{ c.cep | jsonify }},"addressCountry":"BR"},"openingHours":["Mo-Fr 08:00-18:00","Sa 08:00-13:00"],"areaServed":"Guarulhos e região"}
 </script>
 <script>
 /* ===== Configuração do site (preencha os IDs dos anúncios quando tiver) ===== */
 window.LN_SITE = {
-  whatsapp: '5511941445665',            // número que recebe os pedidos (com 55 e DDD)
-  whatsappTexto: '(11) 94144-5665',
-  metaPixel: '',                        // ex.: '1234567890123456'  (Meta / Instagram / Facebook)
-  ga4: '',                              // ex.: 'G-XXXXXXXXXX'      (Google Analytics 4)
-  googleAds: '',                        // ex.: 'AW-123456789'      (Google Ads)
-  googleAdsLead: '',                    // ex.: 'AbCdEfGhIjkLmNoP'  (rótulo da conversão "Lead")
-  googleAdsWhats: '',                   // rótulo da conversão "Clique no WhatsApp"
+  /* Estes valores vêm de _data/contato.yml e _data/anuncios.yml (editáveis pelo painel) */
+  whatsapp: '{{ wa }}',
+  whatsappTexto: {{ c.whatsapp | jsonify }},
+  metaPixel: {{ an.meta_pixel | default: "" | strip | jsonify }},
+  ga4: {{ an.ga4 | default: "" | strip | jsonify }},
+  googleAds: {{ an.google_ads | default: "" | strip | jsonify }},
+  googleAdsLead: {{ an.google_ads_lead | default: "" | strip | jsonify }},
+  googleAdsWhats: {{ an.google_ads_whats | default: "" | strip | jsonify }},
   supabaseUrl: 'https://hneqbjwsjnptencahosf.supabase.co',
   supabaseKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhuZXFiandzam5wdGVuY2Fob3NmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxMTc1MjEsImV4cCI6MjEwODY5MzUyMX0.vMKPuh9FSdh5Gab6Cga0qvIbKs2jBqn6cgdtQlmIaPI'
 };
@@ -347,7 +358,7 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
       <a href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
     </nav>
-    <a class="tel" href="tel:+5511941445665">(11) 94144-5665</a>
+    <a class="tel" href="tel:+{{ wa }}">{{ c.whatsapp }}</a>
   </div>
 </div>
 
@@ -368,8 +379,8 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
     <video id="filme" class="abre-video" muted loop playsinline  preload="metadata" aria-hidden="true"></video>
     <div class="abre-veu" aria-hidden="true"></div>
     <div class="wrap abre-texto">
-      <h1 id="titulo" class="entra" style="--d:.05s">Porta de enrolar LN.</h1>
-      <p class="linha2 entra" style="--d:.2s">Sob medida. Feita na nossa fábrica.<br>Instalada por quem fabricou.</p>
+      <h1 id="titulo" class="entra" style="--d:.05s">{{ site.data.abertura.titulo }}</h1>
+      <p class="linha2 entra" style="--d:.2s">{{ site.data.abertura.subtitulo | escape | strip | newline_to_br }}</p>
       <div class="ctas entra" style="--d:.35s">
         <a class="pilula p-branca" href="#" data-wa="abertura"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento</a>
         <a class="pilula p-vidro" href="#monte">Simular minha porta</a>
@@ -379,10 +390,9 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
 
   <div class="nums">
     <div class="wrap grade">
-      <div class="num"><b>5 anos</b><span>no mercado</span></div>
-      <div class="num"><b>+1.500</b><span>clientes atendidos</span></div>
-      <div class="num"><b>+800</b><span>projetos entregues</span></div>
-      <div class="num"><b>12 meses</b><span>de garantia</span></div>
+      {%- for n in site.data.numeros %}
+      <div class="num"><b>{{ n.numero }}</b><span>{{ n.texto }}</span></div>
+      {%- endfor %}
     </div>
   </div>
 
@@ -393,34 +403,16 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
         <p class="titulo-p">Todos sob medida, automáticos ou manuais.</p>
       </div>
       <div class="modelos">
+        {%- for m in site.data.modelos %}
+        {%- case m.desenho %}{% when "Transvision" %}{% assign am = "am-transv" %}{% when "Perfurada" %}{% assign am = "am-perf" %}{% when "Portinhola" %}{% assign am = "am-port" %}{% else %}{% assign am = "am-fechada" %}{% endcase %}
         <article class="modelo">
-          <div class="amostra am-fechada"><i></i></div>
-          <div class="cores-m" aria-label="Disponível em várias cores"><span style="--c:#B8BDC2"></span><span style="--c:#1D1F24"></span><span style="--c:#EEEEEA"></span><span style="--c:#17265F"></span><span style="--c:#3D434B"></span></div>
-          <h3>Fechada</h3>
-          <p>Segurança máxima para loja, galpão e garagem.</p>
-          <div class="acoes"><a class="pilula p-azul" href="#" data-wa="modelo-fechada" data-msg="Olá! Quero um orçamento de porta de enrolar fechada.">Orçamento</a><a href="#monte" data-modelo="Fechada">Simular</a></div>
+          <div class="amostra {{ am }}"><i></i></div>
+          <div class="cores-m" aria-label="Disponível em várias cores">{% for cor in m.cores %}<span style="--c:{{ cor | strip | escape }}"></span>{% endfor %}</div>
+          <h3>{{ m.nome }}</h3>
+          <p>{{ m.descricao }}</p>
+          <div class="acoes"><a class="pilula p-azul" href="#" data-wa="modelo-{{ m.nome | slugify }}" data-msg="Olá! Quero um orçamento de porta de enrolar {{ m.nome | downcase | escape }}.">Orçamento</a><a href="#monte" data-modelo="{{ m.desenho | default: 'Fechada' }}">Simular</a></div>
         </article>
-        <article class="modelo">
-          <div class="amostra am-transv"><i></i></div>
-          <div class="cores-m" aria-label="Disponível em várias cores"><span style="--c:#1D1F24"></span><span style="--c:#17265F"></span><span style="--c:#B8BDC2"></span><span style="--c:#EEEEEA"></span></div>
-          <h3>Transvision</h3>
-          <p>A vitrine à mostra, mesmo com a loja fechada.</p>
-          <div class="acoes"><a class="pilula p-azul" href="#" data-wa="modelo-transvision" data-msg="Olá! Quero um orçamento de porta de enrolar transvision.">Orçamento</a><a href="#monte" data-modelo="Transvision">Simular</a></div>
-        </article>
-        <article class="modelo">
-          <div class="amostra am-perf"><i></i></div>
-          <div class="cores-m" aria-label="Disponível em várias cores"><span style="--c:#B8BDC2"></span><span style="--c:#1D1F24"></span><span style="--c:#3D434B"></span></div>
-          <h3>Perfurada</h3>
-          <p>Ventilação e luz com a porta baixada.</p>
-          <div class="acoes"><a class="pilula p-azul" href="#" data-wa="modelo-perfurada" data-msg="Olá! Quero um orçamento de porta de enrolar perfurada.">Orçamento</a><a href="#monte" data-modelo="Perfurada">Simular</a></div>
-        </article>
-        <article class="modelo">
-          <div class="amostra am-port"><i></i></div>
-          <div class="cores-m" aria-label="Disponível em várias cores"><span style="--c:#1F46B8"></span><span style="--c:#17265F"></span><span style="--c:#1D1F24"></span><span style="--c:#EEEEEA"></span></div>
-          <h3>Com portinhola</h3>
-          <p>Passe sem precisar abrir a porta inteira.</p>
-          <div class="acoes"><a class="pilula p-azul" href="#" data-wa="modelo-portinhola" data-msg="Olá! Quero um orçamento de porta de enrolar com portinhola.">Orçamento</a><a href="#monte" data-modelo="Portinhola">Simular</a></div>
-        </article>
+        {%- endfor %}
       </div>
     </div>
   </section>
@@ -432,13 +424,13 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
         <p class="titulo-p">Da medição à instalação, tudo feito por quem fabrica.</p>
       </div>
       <div class="mosaico">
-        <div class="bloco b4 foto"><img src="img/obra-preta-1.jpg" alt="Portas de enrolar pretas em prédio comercial" loading="lazy" width="1058" height="1180"><div class="leg"><h3>Fabricação própria.</h3><p>Lâminas, guias e eixo feitos na nossa fábrica em Guarulhos, na medida do seu vão.</p></div></div>
-        <div class="bloco b2 navy"><h3>Projetos entregues.</h3><div><span class="grande" data-conta>+800</span><p>para comércio, indústria e residência.</p></div></div>
-        <div class="bloco b2"><h3>Garantia por escrito.</h3><div><span class="grande">12</span><p>meses de garantia, com o termo junto da proposta.</p></div></div>
-        <div class="bloco b2"><h3>Medição no local.</h3><p>Conferimos o vão antes de fabricar. A porta sai certa na primeira vez.</p></div>
-        <div class="bloco b2"><h3>Motor certo para o peso.</h3><p>Calculamos o peso real da cortina e escolhemos o motor com folga de força.</p></div>
-        <div class="bloco b3"><h3>Pagamento facilitado.</h3><p>50% na aprovação e 50% quando a porta estiver instalada. Pix ou cartão.</p></div>
-        <div class="bloco b3"><h3>Prazo combinado.</h3><p>Até 20 dias úteis depois da aprovação da proposta e da conferência das medidas.</p></div>
+        <div class="bloco b4 foto"><img src="{{ d.fabricacao.foto }}" alt="Porta de enrolar fabricada pela LN Portas" loading="lazy"><div class="leg"><h3>{{ d.fabricacao.titulo }}</h3><p>{{ d.fabricacao.texto }}</p></div></div>
+        <div class="bloco b2 navy"><h3>{{ d.projetos.titulo }}</h3><div><span class="grande" data-conta>{{ d.projetos.numero }}</span><p>{{ d.projetos.texto }}</p></div></div>
+        <div class="bloco b2"><h3>{{ d.garantia.titulo }}</h3><div><span class="grande">{{ d.garantia.numero }}</span><p>{{ d.garantia.texto }}</p></div></div>
+        <div class="bloco b2"><h3>{{ d.medicao.titulo }}</h3><p>{{ d.medicao.texto }}</p></div>
+        <div class="bloco b2"><h3>{{ d.motor.titulo }}</h3><p>{{ d.motor.texto }}</p></div>
+        <div class="bloco b3"><h3>{{ d.pagamento.titulo }}</h3><p>{{ d.pagamento.texto }}</p></div>
+        <div class="bloco b3"><h3>{{ d.prazo.titulo }}</h3><p>{{ d.prazo.texto }}</p></div>
       </div>
     </div>
   </section>
@@ -456,14 +448,12 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
   <section class="secao" id="obras" aria-labelledby="t-obras" style="padding-bottom:72px">
     <div class="largo cab">
       <h2 class="titulo" id="t-obras">Obras recentes.</h2>
-      <p class="titulo-p">Mais trabalhos no Instagram <a href="https://instagram.com/ln.serralheria" target="_blank" rel="noopener">@ln.serralheria</a>.</p>
+      <p class="titulo-p">Mais trabalhos no Instagram <a href="https://instagram.com/{{ ig }}" target="_blank" rel="noopener">@{{ ig }}</a>.</p>
     </div>
     <div class="trilho" id="trilho">
-      <figure class="obra"><button class="zoom" type="button" data-foto="img/obra-preta-2.jpg" aria-label="Ampliar foto: portas pretas em prédio comercial"><img src="img/obra-preta-2.jpg" alt="Portas de enrolar pretas em prédio comercial novo, vista lateral" loading="lazy" width="1060" height="960"></button><figcaption>Prédio comercial<span>Duas portas pretas automáticas</span></figcaption></figure>
-      <figure class="obra"><button class="zoom" type="button" data-foto="img/obra-azul.jpg" aria-label="Ampliar foto: porta azul com portinhola"><img src="img/obra-azul.jpg" alt="Porta de enrolar azul com portinhola e bandeira" loading="lazy" width="1122" height="1100"></button><figcaption>Porta com portinhola<span>Pintura azul, com bandeira</span></figcaption></figure>
-      <figure class="obra"><button class="zoom" type="button" data-foto="img/obra-preta-1.jpg" aria-label="Ampliar foto: portas pretas, vista frontal"><img src="img/obra-preta-1.jpg" alt="Portas de enrolar pretas de vão largo" loading="lazy" width="1058" height="1180"></button><figcaption>Vão largo<span>Porta preta em fachada comercial</span></figcaption></figure>
-      <figure class="obra"><button class="zoom" type="button" data-foto="img/obra-preta-tijolo.jpg" aria-label="Ampliar foto: porta preta em parede de tijolos"><img src="img/obra-preta-tijolo.jpg" alt="Porta de enrolar preta em parede de tijolos aparentes" loading="lazy" width="387" height="516"></button><figcaption>Fachada de tijolos<span>Porta preta com acabamento fosco</span></figcaption></figure>
-      <figure class="obra"><button class="zoom" type="button" data-foto="img/obra-garagem.jpg" aria-label="Ampliar foto: porta de garagem residencial"><img src="img/obra-garagem.jpg" alt="Porta de enrolar clara em garagem residencial" loading="lazy" width="387" height="516"></button><figcaption>Garagem residencial<span>Porta de vão largo em casa térrea</span></figcaption></figure>
+      {%- for o in site.data.obras %}
+      <figure class="obra"><button class="zoom" type="button" data-foto="{{ o.foto }}" aria-label="Ampliar foto: {{ o.titulo | escape }}"><img src="{{ o.foto }}" alt="{{ o.descricao | default: o.titulo | escape }}" loading="lazy"></button><figcaption>{{ o.titulo }}<span>{{ o.detalhe }}</span></figcaption></figure>
+      {%- endfor %}
     </div>
     <div class="setas"><button type="button" data-trilho="-1" aria-label="Foto anterior">&lsaquo;</button><button type="button" data-trilho="1" aria-label="Próxima foto">&rsaquo;</button></div>
   </section>
@@ -535,14 +525,12 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
     <div class="largo">
       <div class="cab centro">
         <h2 class="titulo" id="t-passos">Do pedido à instalação.</h2>
-        <p class="titulo-p">Até 20 dias úteis depois da aprovação e da conferência das medidas.</p>
+        <p class="titulo-p">{{ d.prazo.texto }}</p>
       </div>
       <ol class="passos">
-        <li class="passo"><h3>Contato</h3><p>Você manda as medidas ou fotos do local pelo WhatsApp.</p></li>
-        <li class="passo"><h3>Medição</h3><p>Conferimos o vão no local antes de fabricar.</p></li>
-        <li class="passo"><h3>Proposta</h3><p>Você recebe a proposta com desenho, itens e valor.</p></li>
-        <li class="passo"><h3>Fabricação</h3><p>Lâminas, guias e eixo cortados na medida do vão.</p></li>
-        <li class="passo"><h3>Instalação</h3><p>Instalamos, testamos e entregamos o termo de garantia.</p></li>
+        {%- for p in site.data.passos %}
+        <li class="passo"><h3>{{ p.titulo }}</h3><p>{{ p.texto }}</p></li>
+        {%- endfor %}
       </ol>
     </div>
   </section>
@@ -551,13 +539,9 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
     <div class="wrap">
       <div class="cab centro"><h2 class="titulo" id="t-faq">Perguntas frequentes.</h2></div>
       <div class="faq">
-        <details><summary>Quanto custa uma porta de enrolar?</summary><p>Depende da largura, da altura, do modelo, da pintura e do motor. Mande as medidas pela simulação ou pelo WhatsApp e respondemos com o valor.</p></details>
-        <details><summary>Vocês fazem a medição?</summary><p>Sim. Antes de fabricar, conferimos o vão no local para a porta sair certa.</p></details>
-        <details><summary>A porta fica dentro ou atrás do vão?</summary><p>Os dois jeitos funcionam. Atrás do vão leva só as guias. Dentro do vão normalmente leva um perfil telescópico. Na medição indicamos o melhor para o seu caso.</p></details>
-        <details><summary>Qual o prazo de entrega?</summary><p>Até 20 dias úteis depois da aprovação da proposta e da conferência das medidas.</p></details>
-        <details><summary>Como funciona a garantia?</summary><p>São 12 meses de garantia por escrito, contados da instalação, além da garantia legal.</p></details>
-        <details><summary>Quais formas de pagamento?</summary><p>50% de entrada na aprovação e 50% na conclusão da instalação, no Pix ou no cartão.</p></details>
-        <details><summary>Quais cidades vocês atendem?</summary><p>Guarulhos e região. Fale com a gente para confirmar o seu endereço.</p></details>
+        {%- for q in site.data.perguntas %}
+        <details><summary>{{ q.pergunta }}</summary><p>{{ q.resposta }}</p></details>
+        {%- endfor %}
       </div>
     </div>
   </section>
@@ -568,13 +552,13 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
       <div class="onde">
         <div class="bloco" style="background:var(--cinza)">
           <dl>
-            <div><dt>Endereço</dt><dd>R. Mário Colozzi, 64 – Jardim Álamo<br>Guarulhos/SP – CEP 07176-690</dd></div>
-            <div><dt>WhatsApp e telefone</dt><dd><a href="#" data-wa="local">(11) 94144-5665</a><br><a href="tel:+5511972471301">(11) 97247-1301</a></dd></div>
-            <div><dt>Horário</dt><dd>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 13h</dd></div>
+            <div><dt>Endereço</dt><dd>{{ c.rua }} – {{ c.bairro }}<br>{{ c.cidade }}/{{ c.uf }} – CEP {{ c.cep }}</dd></div>
+            <div><dt>WhatsApp e telefone</dt><dd><a href="#" data-wa="local">{{ c.whatsapp }}</a>{% if c.telefone2 != blank %}<br><a href="tel:+{{ t2 }}">{{ c.telefone2 }}</a>{% endif %}</dd></div>
+            <div><dt>Horário</dt><dd>{{ c.horario1 }}{% if c.horario2 != blank %}<br>{{ c.horario2 }}{% endif %}</dd></div>
           </dl>
           <a class="pilula p-azul" href="#" data-wa="local-bt" style="align-self:flex-start"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
         </div>
-        <iframe title="Mapa com o endereço da LN Portas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+M%C3%A1rio+Colozzi,+64+-+Jardim+%C3%81lamo,+Guarulhos+-+SP,+07176-690&amp;output=embed"></iframe>
+        <iframe title="Mapa com o endereço da LN Portas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ endereco_mapa | url_encode }}&amp;output=embed"></iframe>
       </div>
     </div>
   </section>
@@ -596,9 +580,9 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
     <p class="notas">As simulações de porta são ilustrativas. Medidas, materiais e valores são confirmados na proposta, depois da visita técnica. Garantia de 12 meses conforme o termo de garantia, além da garantia legal.</p>
     <div class="cols">
       <div><h3>Portas</h3><a href="#modelos">Modelos</a><br><a href="#monte">Simular minha porta</a><br><a href="#obras">Obras recentes</a></div>
-      <div><h3>Atendimento</h3><a href="#" data-wa="rodape">(11) 94144-5665</a><br><a href="tel:+5511972471301">(11) 97247-1301</a><br><a href="https://instagram.com/ln.serralheria" target="_blank" rel="noopener">@ln.serralheria</a></div>
-      <div><h3>Endereço</h3>R. Mário Colozzi, 64<br>Jardim Álamo, Guarulhos/SP<br>CEP 07176-690</div>
-      <div><h3>Horário</h3>Segunda a sexta: 8h às 18h<br>Sábado: 8h às 13h</div>
+      <div><h3>Atendimento</h3><a href="#" data-wa="rodape">{{ c.whatsapp }}</a><br>{% if c.telefone2 != blank %}<a href="tel:+{{ t2 }}">{{ c.telefone2 }}</a><br>{% endif %}<a href="https://instagram.com/{{ ig }}" target="_blank" rel="noopener">@{{ ig }}</a></div>
+      <div><h3>Endereço</h3>{{ c.rua }}<br>{{ c.bairro }}, {{ c.cidade }}/{{ c.uf }}<br>CEP {{ c.cep }}</div>
+      <div><h3>Horário</h3>{{ c.horario1 }}{% if c.horario2 != blank %}<br>{{ c.horario2 }}{% endif %}</div>
     </div>
     <div class="base"><span>Copyright © <span id="ano">2026</span> LN Portas. Todos os direitos reservados.</span><button type="button" id="abrir-priv">Política de privacidade</button></div>
   </div>
@@ -621,7 +605,7 @@ dialog[open]{animation:abre .4s cubic-bezier(.2,.7,.2,1)}
   <h2 id="t-priv">Política de privacidade</h2>
   <p>Quando você pede um orçamento, a LN Portas recebe o seu nome, o seu WhatsApp, a cidade e as opções da porta que você escolheu. Usamos esses dados só para responder o seu pedido e enviar a proposta. Não vendemos nem repassamos seus dados.</p>
   <p>Se você aceitar os cookies, usamos ferramentas do Google e da Meta para saber quais anúncios trouxeram visitas e pedidos. Se recusar, essas ferramentas não são carregadas.</p>
-  <p>Para pedir a exclusão dos seus dados, fale com a gente pelo WhatsApp (11) 94144-5665.</p>
+  <p>Para pedir a exclusão dos seus dados, fale com a gente pelo WhatsApp {{ c.whatsapp }}.</p>
   <form method="dialog"><button class="pilula p-azul" type="submit">Fechar</button></form>
 </dialog>
 
