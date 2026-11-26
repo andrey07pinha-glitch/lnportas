@@ -1,0 +1,16 @@
+- nome: Fechada
+  descricao: Segurança máxima para loja, galpão e garagem.
+  desenho: Fechada
+  cores: ['#B8BDC2', '#1D1F24', '#EEEEEA', '#17265F', '#3D434B']
+- nome: Transvision
+  descricao: A vitrine à mostra, mesmo com a loja fechada.
+  desenho: Transvision
+  cores: ['#1D1F24', '#17265F', '#B8BDC2', '#EEEEEA']
+- nome: Perfurada
+  descricao: Ventilação e luz com a porta baixada.
+  desenho: Perfurada
+  cores: ['#B8BDC2', '#1D1F24', '#3D434B']
+- nome: Com portinhola
+  descricao: Passe sem precisar abrir a porta inteira.
+  desenho: Portinhola
+  cores: ['#1F46B8', '#17265F', '#1D1F24', '#EEEEEA']

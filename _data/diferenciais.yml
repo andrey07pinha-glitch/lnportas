@@ -1,0 +1,24 @@
+fabricacao:
+  titulo: Fabricação própria.
+  texto: Lâminas, guias e eixo feitos na nossa fábrica em Guarulhos, na medida do seu vão.
+  foto: img/obra-preta-1.jpg
+projetos:
+  titulo: Projetos entregues.
+  numero: "+800"
+  texto: para comércio, indústria e residência.
+garantia:
+  titulo: Garantia por escrito.
+  numero: "12"
+  texto: meses de garantia, com o termo junto da proposta.
+medicao:
+  titulo: Medição no local.
+  texto: Conferimos o vão antes de fabricar. A porta sai certa na primeira vez.
+motor:
+  titulo: Motor certo para o peso.
+  texto: Calculamos o peso real da cortina e escolhemos o motor com folga de força.
+pagamento:
+  titulo: Pagamento facilitado.
+  texto: 50% na aprovação e 50% quando a porta estiver instalada. Pix ou cartão.
+prazo:
+  titulo: Prazo combinado.
+  texto: Até 20 dias úteis depois da aprovação da proposta e da conferência das medidas.
